@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Local data and generated models
+/data/
+/artifacts/
+model.pkl
+
+# Local environment variants
+.env.*
+!.env.example
+
