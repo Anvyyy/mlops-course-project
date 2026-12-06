@@ -1,0 +1,6 @@
+.env
+.git/
+data/
+artifacts/
+catboost_info/
+.ipynb_checkpoints/
