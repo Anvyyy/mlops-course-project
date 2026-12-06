@@ -37,3 +37,15 @@
    ```
 
 3. Откройте `01_training.ipynb` в VS Code, и выполните все ячейки
+
+
+## Обучение в Docker
+
+Создайте `.env` с ключами S3 по инструкции выше. Из корня репозитория запустите:
+
+```bash
+docker compose up --build --exit-code-from train train
+```
+
+Сервис `train` читает `prepared/listings.csv` из S3, обучает Pipeline на мартовских
+и июньских данных и выводит MAE на сентябре. Затем он сохраняет модель в `/models/model.pkl` в общем томе `model_data` и завершается с кодом `0`
