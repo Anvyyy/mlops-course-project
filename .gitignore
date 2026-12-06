@@ -232,3 +232,5 @@ model.pkl
 .env.*
 !.env.example
 
+# Secret fyle
+secretkeys.py
