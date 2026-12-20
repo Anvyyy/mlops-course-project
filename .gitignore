@@ -234,3 +234,5 @@ model.pkl
 
 # Secret fyle
 secretkeys.py
+
+/mlflow_logs/
