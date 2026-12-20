@@ -83,7 +83,51 @@ curl -X POST http://localhost:8000/predict \
     "room_type": "Entire home/apt"
   }'
 ```
+Ответ содержит поле `prediction` с прогнозом цены за ночь
+Тот же запрос можно выполнить на странице `http://localhost:8000/docs`- это спецификация OPenAPI нажать `POST /predict` затем `Try it out`
 
-Ответ содержит поле `prediction` с прогнозом цены за ночь.
-Тот же запрос можно выполнить на странице `http://localhost:8000/docs`
-через `POST /predict` → `Try it out`.
+
+### Тесты
+
+```bash
+python -m pytest -q
+```
+
+В `tests/test_project.py` четыре теста: чтение CSV, отбор признаков
+и количество прогнозов, сохранение и загрузка Pipeline, запрос
+к `POST /predict`
+
+### GitHub Actions
+
+При пуше и открытии или обновлении Pull Request GitHub устанавливает
+зависимости и запускает `pytest`. Workflow лежит в
+`.github/workflows/tests.yaml` Результат можно посмотреть во вкладке
+Actions, выбрав запуск `Tests`
+
+
+## Streamlit
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+Загрузите два CSV с числовой колонкой `prediction`. Приложение
+покажет число прогнозов, среднее, медиану и два графика для сравнения
+базовой и новой выборок
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+#### Как подготовить CSV для streamlit
+
+Для проверки нужны два CSV с числовой колонкой `prediction`. Можно
+загрузить свои файлы или подготовить прогнозы на данных проекта:
+
+1. Настройте доступ к S3 через `.env` по инструкции выше
+2. Если `artifacts/model.pkl` ещё нет, выполните `python train.py` из
+   корня репозитория
+3. Откройте `04_add_streamlit_csv.ipynb` и выполните ячейки сверху вниз
+4. Загрузите `artifacts/baseline.csv` как базовую выборку, а
+   `artifacts/current.csv` как новую выборку
